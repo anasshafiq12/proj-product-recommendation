@@ -1,0 +1,47 @@
+# ============================================================
+#  Vector-Based Product Recommendation Service
+#  Python Dependencies
+# ============================================================
+
+# ── Web Framework ─────────────────────────────────────────────────────────────
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+uvloop==0.21.0
+httptools==0.6.4
+
+# ── Pydantic / Settings ───────────────────────────────────────────────────────
+pydantic==2.10.3
+pydantic-settings==2.6.1
+
+# ── Database (Async SQLAlchemy + PostgreSQL) ──────────────────────────────────
+sqlalchemy[asyncio]==2.0.36
+asyncpg==0.30.0
+alembic==1.14.0
+
+# ── Vector Store ──────────────────────────────────────────────────────────────
+qdrant-client==1.12.1
+
+# ── Task Queue ────────────────────────────────────────────────────────────────
+celery[redis]==5.4.0
+redis==5.2.1
+flower==2.0.1
+
+# ── Embeddings ────────────────────────────────────────────────────────────────
+sentence-transformers==3.3.1
+numpy==1.26.4
+torch==2.5.1+cpu  ; sys_platform != "darwin"  # CPU-only for Docker
+torch==2.5.1      ; sys_platform == "darwin"   # macOS (MPS)
+
+# ── Observability / Metrics ───────────────────────────────────────────────────
+prometheus-client==0.21.1
+
+# ── Utilities ─────────────────────────────────────────────────────────────────
+python-dotenv==1.0.1
+orjson==3.10.12   # fast JSON serialisation
+
+# ── Dev / Testing (not installed in production image) ─────────────────────────
+pytest==8.3.4
+pytest-asyncio==0.24.0
+pytest-cov==6.0.0
+httpx==0.28.1      # ASGI test client
+factory-boy==3.3.1
